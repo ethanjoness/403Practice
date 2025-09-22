@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flashy Cat Generator</title>
+    <style>
+        body {
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 420px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: scale(1.05);
+        }
+        
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 15px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            color: #ff6f61;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            margin: 15px 0 10px;
+            color: #333;
+        }
+        
+        p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        button {
+            background: #ff6f61;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            background: #ff3b2e;
+            transform: translateY(-3px);
+        }
+        
+        .icons {
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>🐾 Flashy Cat Generator</h1>
+        <button onclick="showCat()">Show Me a Cat</button>
+        <div id="catInfo"></div>
+    </div>
+
+    <script>
+        const cats = [{
+            breed: "Siamese",
+            fact: "Vocal nature & striking blue eyes."
+        }, {
+            breed: "Maine Coon",
+            fact: "Gentle giants with fluffy fur."
+        }, {
+            breed: "Bengal",
+            fact: "Wild appearance and energetic!"
+        }, {
+            breed: "Persian",
+            fact: "Calm and loves lounging."
+        }, {
+            breed: "Sphynx",
+            fact: "Hairless and very warm-loving."
+        }];
+
+        function showCat() {
+            const randomCat = cats[Math.floor(Math.random() * cats.length)];
+            const imgUrl = `https://placecats.com/400/250?fit=cover`;
+            document.getElementById("catInfo").innerHTML = `
+        <img src="${imgUrl}" alt="A cute cat">
+        <h2>${randomCat.breed}</h2>
+        <p>${randomCat.fact}</p>
+        <div class="icons">😺🐾</div>
+      `;
+        }
+    </script>
+</body>
+
+</html>
